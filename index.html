@@ -1,80 +1,390 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <title>Shanmukha Vishnu</title>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link href='https://fonts.googleapis.com/css?family=Open Sans' rel='stylesheet'>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-EVSTQN3/azprG1Anm3QDgpJLIm9Nao0Yz1ztcQTwFspd3yD65VohhpuuCOmLASjC" crossorigin="anonymous">
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-MrcW6ZMFYlzcLA8Nl+NtUVF0sA7MsXsP1UyJoMp4YLEuNSfAP+JcXn/tWtIaxVXM" crossorigin="anonymous"></script>
-  <link href='https://fonts.googleapis.com/css?family=Open Sans' rel='stylesheet'>
-  <style>
-  body {
-      font-family: 'Open Sans';font-size: 22px;
-  }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shanmukha Vishnu</title>
+<meta name="claude:search" content="Personal portfolio of a robotics engineer working with ROS 2, Nav2 and autonomous vehicles. A truck robot maps the name with a LiDAR scan in the hero, and sections are scanned into view while scrolling. Lists upstream open-source pull requests, weekly coding activity, publications and projects. Red and black, like an occupancy map.">
+<meta name="description" content="Shanmukha Vishnu, robotics engineer: ROS 2, Nav2, SLAM and autonomous vehicles. Open-source work, coding activity, publications and projects.">
+<link rel="icon" href="https://github.com/iam-shanmukha.png?size=64">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0e0f12);--ink:light-dark(#15171c,#eef0f3);--mut:light-dark(#5b616b,#9aa1ab);
+--line:light-dark(#e3e5e9,#262a31);--soft:light-dark(#f6f6f7,#16181c);
+--red:#cb3246;--acc:light-dark(#b8283b,#ff6b7d);
+--hbg:light-dark(#cb3246,#160709);--hink:light-dark(#ffffff,#f3e9ea);--hmut:light-dark(#ffe1e5,#c99aa1);
+--free:light-dark(#ffffff,#cb3246);--hit:light-dark(#111111,#ff8a98);--solid:light-dark(#111111,#f3e9ea);--bot:light-dark(#f3f3f3,#d8dde3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,system-ui,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(32px,5vw,52px);font-weight:700;max-width:18ch}
+h3{font-size:20px;font-weight:700}
+a{color:inherit}
+img{max-width:100%}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:17px;color:var(--mut);max-width:62ch;margin:16px 0 0}
+
+nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:20px;padding:0 max(5vw,16px);height:60px;background:var(--hbg);color:var(--hink)}
+nav b{font-family:"Space Grotesk",sans-serif;font-size:18px;margin-right:auto;white-space:nowrap}
+nav .links{display:flex;gap:4px;overflow-x:auto}
+nav .links a{flex:none;text-decoration:none;font-size:15px;padding:10px 10px;border-radius:8px;color:var(--hmut)}
+nav .links a:hover,nav .links a:focus-visible{color:var(--hink);background:rgb(255 255 255/.12)}
+
+#hero{background:var(--hbg);color:var(--hink);padding-top:8px}
+#map{display:block;width:100%;height:clamp(220px,42vh,440px)}
+#hero h1{font-size:clamp(36px,6vw,64px);font-weight:700;margin-top:8px}
+#hero .role{font-size:clamp(17px,2vw,21px);margin:12px 0 0;color:var(--hmut)}
+#hero .status{font:500 13px/1.4 Inter,sans-serif;color:var(--hmut);margin:0 0 4px;min-height:1.4em}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:600;border:1.5px solid var(--hink)}
+.cta a.primary{background:var(--hink);color:var(--hbg)}
+
+.about{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.about img{width:100%;height:auto;border-radius:16px;background:#cb3246}
+.figs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:32px;border-top:1px solid var(--line)}
+.figs div{padding:18px 16px 0 0}
+.figs strong{display:block;white-space:nowrap;font:700 clamp(24px,2.8vw,38px)/1 "Space Grotesk",sans-serif;color:var(--acc)}
+.figs span{font-size:14px;color:var(--mut)}
+
+#oss{background:var(--soft)}
+.kind{margin:48px 0 12px;font:600 15px/1.4 Inter,sans-serif;color:var(--mut)}
+.repo{display:grid;grid-template-columns:40px minmax(0,1fr) minmax(0,1.1fr);gap:8px 20px;padding:22px 0;border-top:1px solid var(--line)}
+.repo>img{width:40px;height:40px;border-radius:10px;background:var(--line)}
+.repo h3 a{text-decoration:none}.repo h3 a:hover{color:var(--acc)}
+.repo .meta{font-size:14px;color:var(--mut);margin:4px 0 10px}
+.bar{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:4px;transform-origin:left}
+.repo ul{list-style:none;margin:0;padding:0;font-size:15px}
+.repo li{padding:3px 0;display:flex;gap:10px}
+.repo li a{flex:none;color:var(--acc);font-variant-numeric:tabular-nums;text-decoration:none;min-width:4.2em}
+.repo li a:hover{text-decoration:underline}
+
+.activity{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:end}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;align-items:end;height:220px}
+.days div{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:8px;font-size:13px;color:var(--mut)}
+.days i{display:block;width:100%;max-width:44px;border-radius:6px 6px 2px 2px;background:var(--acc);transform-origin:bottom}
+.days i.zero{background:var(--line);height:4px}
+.days b{font-weight:500;color:var(--ink);font-size:13px}
+.src{font-size:13px;color:var(--mut);margin-top:16px}
+
+.cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,5vw,72px);margin-top:40px}
+.list{list-style:none;margin:16px 0 0;padding:0}
+.list li{padding:16px 0;border-top:1px solid var(--line)}
+.list small{display:block;color:var(--mut);font-size:14px;margin-top:2px}
+
+footer{background:var(--hbg);color:var(--hink)}
+footer h2{max-width:none}
+footer .cta{margin-top:24px}
+footer p{color:var(--hmut);font-size:14px;margin:40px 0 0}
+
+/* scan-in: only when the script is running and motion is allowed */
+.js .scan{position:relative}
+.js .scan>*{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.js .scan.seen>*{opacity:1;transform:none}
+.js .scan.seen>*:nth-child(2){transition-delay:.12s}.js .scan.seen>*:nth-child(3){transition-delay:.24s}.js .scan.seen>*:nth-child(4){transition-delay:.36s}
+.js .scan::after{content:"";position:absolute;left:-2vw;right:-2vw;top:0;height:2px;background:var(--acc);box-shadow:0 0 14px 2px var(--acc);opacity:0;pointer-events:none}
+.js .scan.seen::after{animation:sweep 1.1s ease-out}
+@keyframes sweep{0%{top:0;opacity:.9}85%{opacity:.6}100%{top:100%;opacity:0}}
+.js .bar i{transform:scaleX(0);transition:transform 1s cubic-bezier(.2,.7,.2,1) .3s}
+.js .seen .bar i{transform:none}
+.js .days i{transform:scaleY(0);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .seen .days i{transform:none}
+
+#trail{position:fixed;right:10px;top:72px;bottom:16px;width:22px;pointer-events:none;z-index:4}
+#trail svg{width:100%;height:100%;overflow:visible}
+@media(max-width:760px){
+ .about,.activity,.cols{grid-template-columns:minmax(0,1fr)}
+ .about img{max-width:240px}
+ .repo{grid-template-columns:40px minmax(0,1fr)}
+ .repo ul{grid-column:1/-1}
+ #trail,nav .links{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .js .scan>*,.js .bar i,.js .days i{opacity:1;transform:none;transition:none}
+ .js .scan::after{display:none}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
-<!-- | Robotics R & D Engineer | Techie | Writer | Linux Guy | -->
-<div class="container">
-  <div class="py-2 text-center">
-    <h1 class="text-break" style="color: rgb(0, 0, 0);">Shanmukha Vishnu</h1>
-    <div class="pt-4">
-       <h4 class="lead my-0" style="color: rgb(0, 0, 0); white-space: pre-line;">| Robotics R &amp; D Engineer | Techie | Writer | Linux Guy |</h4>
-    </div>
- </div>
-  
-  <div class="list-group-rounded">
-    <div>
-       <a href="https://github.com/iam-shanmukha" rel="noopener noreferrer" target="_blank" class="d-flex flex-column justify-content-center shadow-sm my-2 hvr-grow-shadow list-group-item-action list-group-item-secondary list-group-item" style="min-height: 6rem;">
-          <div class="my-auto mx-auto"><img src="https://compiled.social/storage/favicons/reserved/github.png" height="30px"></div>
-          <span class="lead text-break my-auto undefined text-center" style="white-space: pre-line;">GitHub</span>
-       </a>
-    </div>
-    <div>
-      <a href="https://www.shanmukhavishnu.in" rel="noopener noreferrer nofollow" target="_blank" class="d-flex flex-column justify-content-center shadow-sm my-2 hvr-grow-shadow list-group-item-action list-group-item-secondary list-group-item" style="min-height: 6rem;">
-         <div class="my-auto mx-auto"><img src="https://img.icons8.com/ios-glyphs/30/000000/blogger.png" height="30px"></div>
-         <span class="lead text-break my-auto undefined text-center" style="white-space: pre-line;">Blogger</span>
-      </a>
-   </div>
-    <div>
-      <a href="https://www.linkedin.com/in/shanmukhavishnu/" rel="noopener noreferrer" target="_blank" class="d-flex flex-column justify-content-center shadow-sm my-2 hvr-grow-shadow list-group-item-action list-group-item-secondary list-group-item" style="min-height: 6rem;">
-         <div class="my-auto mx-auto"><img src="https://compiled.social/storage/favicons/reserved/linkedin.png" height="30px"></div>
-         <span class="lead text-break my-auto undefined text-center" style="white-space: pre-line;">Linkedin</span>
-      </a>
-   </div>
-    <div>
-       <a href="https://twitter.com/iam_shanmukha" rel="noopener noreferrer" target="_blank" class="d-flex flex-column justify-content-center shadow-sm my-2 hvr-grow-shadow list-group-item-action list-group-item-secondary list-group-item" style="min-height: 6rem;">
-          <div class="my-auto mx-auto"><img src="https://compiled.social/storage/favicons/reserved/twitter.png" height="30px"></div>
-          <span class="lead text-break my-auto undefined text-center" style="white-space: pre-line;">Twitter</span>
-       </a>
-    </div>
-    <div>
-       <a href="https://www.yourquote.in/shanmukha-vishnu-bp7sd/quotes" rel="noopener noreferrer nofollow" target="_blank" class="d-flex flex-column justify-content-center shadow-sm my-2 hvr-grow-shadow list-group-item-action list-group-item-secondary list-group-item" style="min-height: 6rem;">
-          <div class="my-auto mx-auto"><img src="https://compiled.ams3.cdn.digitaloceanspaces.com/link_images/x4M2FCFgwrBfaT7OKll8llzQGipQvpOqZtoaN4W8.png" height="30px"></div>
-          <span class="lead text-break my-auto undefined text-center" style="white-space: pre-line;">YourQuote</span>
-       </a>
-    </div>
-    <!--
-    <div>
-       <a href="https://compiled.social/link/52055" rel="noopener noreferrer" target="_blank" class="d-flex flex-column justify-content-center shadow-sm my-2 hvr-grow-shadow list-group-item-action list-group-item-secondary list-group-item" style="min-height: 6rem;">
-          <div class="my-auto mx-auto"><img src="https://compiled.social/storage/favicons/reserved/facebook.png" height="30px"></div>
-          <span class="lead text-break my-auto undefined text-center" style="white-space: pre-line;">Facebook</span>
-       </a>
-    </div>
-    <div>
-       <a href="https://compiled.social/link/52054" rel="noopener noreferrer" target="_blank" class="d-flex flex-column justify-content-center shadow-sm my-2 hvr-grow-shadow list-group-item-action list-group-item-secondary list-group-item" style="min-height: 6rem;">
-          <div class="my-auto mx-auto"><img src="https://compiled.social/storage/favicons/reserved/youtube.png" height="30px"></div>
-          <span class="lead text-break my-auto undefined text-center" style="white-space: pre-line;">YouTube</span>
-       </a>
-    </div>
-    -->
- </div>
-</div>
+<nav aria-label="Sections">
+ <b>Shanmukha Vishnu</b>
+ <div class="links"><a href="#about">About</a><a href="#oss">Open source</a><a href="#activity">Activity</a><a href="#writing">Writing</a><a href="#contact">Contact</a></div>
+</nav>
 
+<header id="hero" class="band">
+ <div class="wrap">
+  <canvas id="map" aria-hidden="true"></canvas>
+  <p class="status" id="status" aria-hidden="true"></p>
+  <h1>Shanmukha Vishnu</h1>
+  <p class="role">Robotics engineer · ROS 2 · Nav2 · autonomous vehicles</p>
+  <div class="cta">
+   <a class="primary" href="#oss">See my upstream work</a>
+   <a href="https://github.com/iam-shanmukha">GitHub</a>
+  </div>
+ </div>
+</header>
+
+<main>
+<section id="about" class="band">
+ <div class="wrap about scan">
+  <img src="https://raw.githubusercontent.com/iam-shanmukha/iam-shanmukha/main/assets/portrait.svg" width="280" height="330" alt="A truck robot maps Shanmukha Vishnu's avatar with LiDAR SLAM">
+  <div>
+   <h2>I build robots that find their own way.</h2>
+   <p class="lede">Electrical engineer by education, open-source contributor by night. I like sensors, embedded hardware and robots that navigate on their own, and I spend my evenings fixing bugs upstream in the stacks I use every day: Nav2, slam_toolbox and the ROS drivers around them.</p>
+   <div class="figs" id="figs"></div>
+  </div>
+ </div>
+</section>
+
+<section id="oss" class="band">
+ <div class="wrap">
+  <div class="scan"><h2>Fixes that shipped upstream.</h2>
+  <p class="lede">Merged pull requests in projects other people depend on. Robotics first, then everything else I've patched along the way.</p></div>
+  <div id="groups"></div>
+ </div>
+</section>
+
+<section id="activity" class="band">
+ <div class="wrap activity scan">
+  <div>
+   <h2 id="act-title">Coding this week.</h2>
+   <div class="figs" id="wfigs"></div>
+   <p class="src">From <a href="https://wakatime.com/@d99e99d2-68be-42e0-bc5a-ac2324d7cd15">WakaTime</a>, refreshed daily.</p>
+  </div>
+  <div class="days" id="days" role="img"></div>
+ </div>
+</section>
+
+<section id="writing" class="band" style="background:var(--soft)">
+ <div class="wrap">
+  <div class="scan"><h2>Papers and side projects.</h2></div>
+  <div class="cols">
+   <div class="scan"><h3>Publications</h3>
+    <ul class="list">
+     <li><a href="https://link.springer.com/chapter/10.1007/978-981-15-9853-1_30">Gleaming of Lights by Pedaling using Arduino</a><small>Springer</small></li>
+     <li>Cybernation of Home Appliances using Raspberry Pi<small>IEI</small></li>
+     <li><a href="https://link.springer.com/book/10.1007%2F978-981-16-2109-3">QR code based digital assistant for seminar halls using Tinker Board and Node-RED</a><small>Springer</small></li>
+    </ul>
+   </div>
+   <div class="scan"><h3>Projects</h3>
+    <ul class="list">
+     <li>Drushya<small>A CRT TV turned into a smart TV with Google Assistant</small></li>
+     <li><a href="https://github.com/iam-shanmukha/corona_data.py">Covid Bot India</a><small>Daily case numbers on <a href="https://twitter.com/covid_bot_India">Twitter</a> and <a href="https://t.me/covid_bot_india">Telegram</a></small></li>
+     <li>D.A.S.H<small>Digital assistant for seminar halls</small></li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+
+<footer id="contact" class="band">
+ <div class="wrap scan">
+  <h2>Building something that moves? Say hello.</h2>
+  <div class="cta">
+   <a class="primary" href="https://www.linkedin.com/in/shanmukhavishnu/">LinkedIn</a>
+   <a href="https://github.com/iam-shanmukha">GitHub</a>
+   <a href="https://twitter.com/iam_shanmukha">Twitter</a>
+   <a href="https://www.instagram.com/shanmukhavishnu/">Instagram</a>
+  </div>
+  <p id="updated">Contributions and coding stats update every day from GitHub and WakaTime.</p>
+ </div>
+</footer>
+
+<div id="trail" aria-hidden="true"><svg id="trailsvg"></svg></div>
+
+<script id="seed" type="application/json">
+{"updated":"2026-12-20",
+"groups":[
+{"name":"Navigation2","url":"https://github.com/ros-navigation/navigation2","icon":"ros-navigation","blurb":"the ROS 2 Navigation Stack","stars":5200,"robotics":true,"prs":[
+["ros-navigation/navigation2",6933,"Succeed undock goal when the robot is not docked"],
+["ros-navigation/navigation2",6791,"Stop rotation shim collision simulation at hand-off for CCW rotation"],
+["ros-navigation/navigation2",6730,"Fix search_window parameter name in NavigateToPose and NavigateThroughPoses navigators"],
+["ros-navigation/navigation2",6729,"Apply BinaryFilter default_state on startup"],
+["ros-navigation/navigation2",6725,"Reject non-positive Theta* terminal_checking_interval"],
+["ros-navigation/navigation2",6724,"Allow negative laser_min_range/laser_max_range in AMCL dynamic parameters"],
+["ros-navigation/navigation2",6723,"Fix RoundRobin returning the last child's SUCCESS when wrap_around is disabled"]]},
+{"name":"slam_toolbox","url":"https://github.com/SteveMacenski/slam_toolbox","icon":"SteveMacenski","blurb":"lifelong 2D SLAM for ROS 2","stars":2800,"robotics":true,"prs":[
+["SteveMacenski/slam_toolbox",926,"Set result code when rejecting serialize/deserialize requests"],
+["SteveMacenski/slam_toolbox",925,"Allow empty save_map name and reject leading '-'"]]},
+{"name":"ROS drivers & packaging","url":"https://github.com/ros","icon":"ros","blurb":"OAK camera driver & rosdep keys","stars":1100,"robotics":true,"prs":[
+["luxonis/depthai-ros",667,"Fix IP auto-discovery on Noetic"],
+["ros/rosdistro",41063,"Add json-stream rosdep key"]]},
+{"name":"Spindle","url":"https://github.com/nightrome/spindle-lidar","icon":"nightrome","blurb":"lidar compression codec for autonomous driving","stars":26,"robotics":true,"prs":[
+["nightrome/spindle-lidar",1,"Fix crash of spindle fit on lidars that store a time per point"]]},
+{"name":"open-skydive","url":"https://github.com/Anil-matcha/open-skydive","icon":"Anil-matcha","blurb":"open-source voice-and-screen agent","stars":4300,"robotics":false,"prs":[
+["Anil-matcha/open-skydive",733,"Build the AppImage on ubuntu-24.04, not ubuntu-latest"],
+["Anil-matcha/open-skydive",732,"Do not report an OSError without errno as a busy port"],
+["Anil-matcha/open-skydive",731,"Accept folders only this user's private group can write"],
+["Anil-matcha/open-skydive",730,"Re-pin parakeet:v3 and canary:180m-flash to live revisions"]]},
+{"name":"Kestra","url":"https://github.com/kestra-io/kestra","icon":"kestra-io","blurb":"orchestration platform (Hacktoberfest 2026)","stars":30600,"robotics":false,"prs":[
+["kestra-io/plugin-flink",75,"Close SubmitSql HTTP client and bound connectionTimeout"],
+["kestra-io/plugin-flink",71,"Apply connectionTimeout to SubmitSql HTTP clients"],
+["kestra-io/plugin-airbyte",202,"Render url in CheckStatus before polling"]]},
+{"name":"DocsGPT","url":"https://github.com/arc53/DocsGPT","icon":"arc53","blurb":"open-source RAG assistant","stars":18400,"robotics":false,"prs":[
+["arc53/DocsGPT",2956,"Restore markdown cleanup before text-to-speech"]]},
+{"name":"xonsh","url":"https://github.com/xonsh/xonsh","icon":"xonsh","blurb":"Python-powered shell","stars":9700,"robotics":false,"prs":[
+["xonsh/xonsh",4500,"Don't crash when the current working directory is deleted"]]}],
+"wakatime":{"total":134361,"average":22393,"lifetime":6993079,
+"days":[["2026-12-14",33592],["2026-12-15",23403],["2026-12-16",25448],["2026-12-17",17721],["2026-12-18",18583],["2026-12-19",15614],["2026-12-20",0]]}}
+</script>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hm=s=>{const h=Math.floor(s/3600),m=Math.round(s%3600/60);return h?`${h}h ${m}m`:`${m}m`};
+const kfmt=n=>n>=1000?(n/1000).toFixed(1).replace(/\.0$/,'')+'k':String(n);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function render(d){
+ const g=d.groups,merged=g.reduce((a,x)=>a+x.prs.length,0),max=Math.max(...g.map(x=>x.prs.length));
+ const repos=new Set(g.flatMap(x=>x.prs.map(p=>p[0]))).size;
+ const w=d.wakatime;
+ $('#figs').innerHTML=[[merged,'merged upstream PRs'],[repos,'repositories patched'],[Math.floor(w.lifetime/3600).toLocaleString('en-US')+'h','of coding, lifetime']]
+  .map(([n,l])=>`<div><strong>${esc(n)}</strong><span>${esc(l)}</span></div>`).join('');
+ const row=x=>`<article class="repo scan"><img src="https://github.com/${encodeURIComponent(x.icon)}.png?size=80" alt="" width="40" height="40" loading="lazy">
+  <div><h3><a href="${esc(x.url)}">${esc(x.name)}</a></h3><p class="meta">${esc(x.blurb)} · ★ ${esc(kfmt(x.stars))} · ${x.prs.length} merged</p>
+  <div class="bar"><i style="width:${(x.prs.length/max*100).toFixed(1)}%"></i></div></div>
+  <ul>${x.prs.map(([r,n,t])=>`<li><a href="https://github.com/${esc(r)}/pull/${+n}">#${+n}</a><span>${esc(t)}</span></li>`).join('')}</ul></article>`;
+ const rob=g.filter(x=>x.robotics),rest=g.filter(x=>!x.robotics);
+ $('#groups').innerHTML=(rob.length?`<p class="kind">Robotics</p>${rob.map(row).join('')}`:'')+(rest.length?`<p class="kind">Elsewhere</p>${rest.map(row).join('')}`:'');
+ $('#wfigs').innerHTML=[[hm(w.total),'last 7 days'],[hm(w.average),'daily average'],[Math.floor(w.lifetime/3600).toLocaleString('en-US')+'h','lifetime']]
+  .map(([n,l])=>`<div><strong>${esc(n)}</strong><span>${esc(l)}</span></div>`).join('');
+ const top=Math.max(1,...w.days.map(x=>x[1]));
+ const day=s=>{const t=/^\d{4}-\d{2}-\d{2}$/.test(s)?new Date(s+'T12:00:00'):null;return t?t.toLocaleDateString('en-US',{weekday:'short'}):''};
+ $('#days').innerHTML=w.days.map(([s,v])=>`<div><b>${v?esc(hm(v)):''}</b><i class="${v?'':'zero'}" style="${v?`height:${(v/top*150).toFixed(0)}px`:''}"></i>${esc(day(s))}</div>`).join('');
+ $('#days').setAttribute('aria-label','Coding time per day: '+w.days.map(([s,v])=>`${day(s)} ${hm(v)}`).join(', '));
+ if(d.updated)$('#updated').textContent=`Contributions and coding stats update every day from GitHub and WakaTime. Last refresh ${d.updated}.`;
+ watch();
+}
+
+/* scroll reveal: each .scan block is swept by a scan line as it enters */
+let io;
+function watch(){
+ if(reduce||!('IntersectionObserver' in window)){document.querySelectorAll('.scan').forEach(e=>e.classList.add('seen'));return}
+ io=io||new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('seen');io.unobserve(e.target)}}),{rootMargin:'0px 0px -12% 0px'});
+ document.querySelectorAll('.scan:not(.seen)').forEach(e=>io.observe(e));
+}
+
+const seed=JSON.parse($('#seed').textContent);
+render(seed);
+fetch('https://raw.githubusercontent.com/iam-shanmukha/iam-shanmukha/main/assets/site-data.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d&&d.groups&&d.wakatime)render(d)}).catch(()=>{});
+
+/* scroll trail: the truck drives down the right edge leaving scan points */
+{
+ const svg=$('#trailsvg');let last=-1;
+ const truck=`<g id="tt"><rect x="-7.4" y="-15.5" width="2.4" height="4.6" rx=".8" fill="var(--mut)"/><rect x="5" y="-15.5" width="2.4" height="4.6" rx=".8" fill="var(--mut)"/><rect x="-7.4" y="-0.5" width="2.4" height="4.6" rx=".8" fill="var(--mut)"/><rect x="5" y="-0.5" width="2.4" height="4.6" rx=".8" fill="var(--mut)"/>
+  <rect x="-5.6" y="-18" width="11.2" height="12.6" rx="1.2" fill="var(--ink)" opacity=".85"/><rect x="-5.4" y="-4.6" width="10.8" height="10" rx="2.4" fill="var(--ink)"/><rect x="-4.8" y="4.7" width="1.8" height=".9" fill="#e3b341"/><rect x="3" y="4.7" width="1.8" height=".9" fill="#e3b341"/><circle r="2.3" fill="var(--acc)"/></g>`;
+ const draw=()=>{
+  const h=svg.clientHeight,doc=document.documentElement,p=Math.min(1,Math.max(0,scrollY/Math.max(1,doc.scrollHeight-innerHeight)));
+  const y=10+p*(h-30);
+  if(Math.abs(y-last)<.5)return;
+  if(last<0)svg.innerHTML=`<line x1="11" x2="11" y1="0" y2="100%" stroke="var(--line)" stroke-width="2" stroke-dasharray="2 6"/><g id="pts"></g>`+truck;
+  const pts=svg.querySelector('#pts');
+  if(y>last)for(let k=Math.max(last,0);k<y;k+=9){if(!pts.querySelector(`[data-k="${k|0}"]`)){const c=document.createElementNS('http://www.w3.org/2000/svg','circle');c.setAttribute('cx',11+(Math.random()*8-4));c.setAttribute('cy',k);c.setAttribute('r',1.2);c.setAttribute('fill','var(--acc)');c.dataset.k=k|0;pts.appendChild(c)}}
+  svg.querySelector('#tt').setAttribute('transform',`translate(11 ${y.toFixed(1)})`);
+  last=y;
+ };
+ addEventListener('scroll',()=>requestAnimationFrame(draw),{passive:true});
+ addEventListener('resize',()=>{last=-1;draw()});
+ draw();
+}
+
+/* hero: a 4-wheel truck drives a loop around the name and maps it with a 2D LiDAR */
+{
+ const cv=$('#map'),ctx=cv.getContext('2d'),status=$('#status');
+ let run=0;
+ function build(){
+  const id=++run,dpr=Math.min(2,devicePixelRatio||1),W=cv.clientWidth,H=cv.clientHeight;
+  if(!W||!H)return;
+  cv.width=W*dpr;cv.height=H*dpr;
+  const css=getComputedStyle(document.documentElement),col=n=>css.getPropertyValue(n).trim();
+  const probe=document.createElement('span');document.body.appendChild(probe);
+  const res=n=>{probe.style.color=`var(${n})`;return getComputedStyle(probe).color};
+  const C={free:res('--free'),hit:res('--hit'),solid:res('--solid'),bot:res('--bot'),acc:'#3fb950'};probe.remove();
+
+  // occupancy grid from the name, drawn offscreen
+  const word='SHANMUKHA',cell=3;
+  const off=document.createElement('canvas');off.width=W;off.height=H;const o=off.getContext('2d');
+  let fs=Math.min(H*.42,W*.9/5.6);o.font=`700 ${fs}px "Space Grotesk", Inter, sans-serif`;
+  const tw=o.measureText(word).width;if(tw>W*.86){fs*=W*.86/tw;o.font=`700 ${fs}px "Space Grotesk", Inter, sans-serif`}
+  o.textAlign='center';o.textBaseline='middle';o.fillStyle='#000';o.fillText(word,W/2,H*.48);
+  const img=o.getImageData(0,0,W,H).data,gw=Math.ceil(W/cell),gh=Math.ceil(H/cell),occ=new Uint8Array(gw*gh);
+  for(let y=0;y<H;y++)for(let x=0;x<W;x++)if(img[(y*W+x)*4+3]>120)occ[(y/cell|0)*gw+(x/cell|0)]=1;
+  const m=o.measureText(word),bw=Math.min(W*.9,m.width),bx0=W/2-bw/2,bx1=W/2+bw/2;
+  const top=H*.48-fs*.42,bot=H*.48+fs*.42;
+  const mg=Math.min(36,H*.12),L=Math.max(14,bx0-mg),R=Math.min(W-14,bx1+mg),T=Math.max(14,top-mg),B=Math.min(H-14,bot+mg);
+  const way=[[L,B],[L,T],[R,T],[R,B],[L+20,B]];
+  const seg=[];let len=0;for(let i=0;i<way.length-1;i++){const[a,b]=[way[i],way[i+1]],l=Math.hypot(b[0]-a[0],b[1]-a[1]);seg.push([a,b,len,l]);len+=l}
+  const at=d=>{for(const[a,b,s,l]of seg)if(d<=s+l){const t=(d-s)/l;return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,Math.atan2(b[1]-a[1],b[0]-a[0])]}const[a,b]=seg[seg.length-1].slice(0,2);return[b[0],b[1],Math.atan2(b[1]-a[1],b[0]-a[0])]};
+
+  const layer=()=>{const c=document.createElement('canvas');c.width=W*dpr;c.height=H*dpr;const g=c.getContext('2d');g.scale(dpr,dpr);return[c,g]};
+  const[map,mc]=layer(),[free,fc]=layer();
+  const hits=new Uint8Array(gw*gh),RAYS=150,RANGE=Math.max(120,H*.62);
+  function scan(px,py){
+   fc.fillStyle=C.free;fc.beginPath();
+   const ends=[];
+   for(let r=0;r<RAYS;r++){const a=r/RAYS*Math.PI*2,dx=Math.cos(a),dy=Math.sin(a);let x=px,y=py,d=0,hit=false;
+    while(d<RANGE){x+=dx*2;y+=dy*2;d+=2;if(x<0||y<0||x>=W||y>=H)break;const k=(y/cell|0)*gw+(x/cell|0);if(occ[k]){hit=true;if(!hits[k]){hits[k]=1;mc.save();mc.globalAlpha=1;mc.fillStyle=C.hit;mc.fillRect((x/cell|0)*cell,(y/cell|0)*cell,cell-.6,cell-.6);mc.restore()}break}}
+    ends.push([x,y,hit])}
+   fc.moveTo(ends[0][0],ends[0][1]);for(const e of ends)fc.lineTo(e[0],e[1]);fc.closePath();fc.fill();
+   return ends;
+  }
+  function truckAt(x,y,h,spin){
+   ctx.save();ctx.translate(x,y);ctx.rotate(h);const s=Math.max(2,Math.min(3,W/380));ctx.scale(s,s);
+   ctx.fillStyle='#656c76';for(const[wx,wy]of[[-15.5,-7.4],[-0.5,-7.4],[-15.5,5],[-0.5,5]])ctx.fillRect(wx,wy,4.6,2.4);
+   ctx.fillStyle=C.bot;ctx.globalAlpha=.9;ctx.fillRect(-18,-5.6,12.6,11.2);ctx.globalAlpha=1;
+   ctx.fillStyle='#656c76';ctx.fillRect(-6.5,-2.6,3,5.2);
+   ctx.fillStyle=C.bot;ctx.beginPath();ctx.roundRect?ctx.roundRect(-4.6,-5.4,10,10.8,2.4):ctx.rect(-4.6,-5.4,10,10.8);ctx.fill();
+   ctx.fillStyle='#656c76';ctx.fillRect(2.6,-4.1,1.7,8.2);
+   ctx.fillStyle='#e3b341';ctx.fillRect(4.7,-4.8,.9,1.8);ctx.fillRect(4.7,3,.9,1.8);
+   ctx.fillStyle=C.acc;ctx.beginPath();ctx.arc(0,0,2.3,0,7);ctx.fill();
+   ctx.strokeStyle=C.acc;ctx.lineWidth=.5;ctx.globalAlpha=.6;ctx.beginPath();ctx.arc(0,0,4,spin,spin+1.2);ctx.stroke();
+   ctx.restore();
+  }
+  const frame=(ends,x,y,h,spin,beam)=>{
+   ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);ctx.globalAlpha=.16;ctx.drawImage(free,0,0,W,H);ctx.globalAlpha=1;ctx.drawImage(map,0,0,W,H);
+   if(beam){ctx.strokeStyle=C.acc;ctx.globalAlpha=.18;ctx.lineWidth=.6;ctx.beginPath();for(let i=0;i<ends.length;i+=5){ctx.moveTo(x,y);ctx.lineTo(ends[i][0],ends[i][1])}ctx.stroke();
+    ctx.globalAlpha=.9;ctx.fillStyle=C.acc;for(const e of ends)if(e[2])ctx.fillRect(e[0]-1,e[1]-1,2,2);ctx.globalAlpha=1}
+   truckAt(x,y,h,spin);
+  };
+  const reveal=k=>{mc.save();mc.globalAlpha=k;mc.fillStyle=C.solid;mc.textAlign='center';mc.textBaseline='middle';mc.font=o.font;mc.fillText(word,W/2,H*.48);mc.restore()};
+
+  if(reduce){for(let d=0;d<=len;d+=6){const[x,y]=at(d);scan(x,y)}reveal(1);const[x,y,h]=at(len);frame([],x,y,h,0,false);status.textContent='';return}
+
+  const SPEED=Math.max(70,len/11);let t0=null,lastD=0,closed=null;
+  status.textContent='mapping…';
+  const step=ts=>{
+   if(id!==run)return;
+   if(t0===null)t0=ts;const t=(ts-t0)/1000,d=Math.min(len,t*SPEED);
+   let ends=[];for(let s=lastD;s<=d;s+=5){const[x,y]=at(s);ends=scan(x,y)}lastD=d;
+   const[x,y,h]=at(d);
+   if(d<len){frame(ends,x,y,h,t*9,true);status.textContent=`mapping… ${Math.round(d/len*100)}%`;return requestAnimationFrame(step)}
+   if(closed===null){closed=ts;status.textContent='loop closure ✓ map saved'}
+   const k=Math.min(1,(ts-closed)/1200);
+   if(k<1){mc.save();reveal(.06);mc.restore()}
+   frame([],x,y,h,t*9,false);
+   if(k<1)return requestAnimationFrame(step);
+   reveal(1);frame([],x,y,h,0,false);
+  };
+  requestAnimationFrame(step);
+ }
+ let rw=0;
+ const ro=new ResizeObserver(()=>{const w=cv.clientWidth;if(Math.abs(w-rw)>40){rw=w;build()}});
+ (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>ro.observe(cv));
+ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',build);
+ const themeObs=new MutationObserver(build);themeObs.observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+}
+</script>
 </body>
 </html>
-
-<!-- This Code is purely designed for Educational Purpose.
-This template is inspired from compiled.social. 
-So, Majority of the code is from https://compiled.social -->
